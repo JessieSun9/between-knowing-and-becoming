@@ -58,9 +58,6 @@ homePanel.append(mixControls);
 document.getElementById('masterVolume').addEventListener('input',event=>{
   if(audioMaster)audioMaster.gain.setTargetAtTime(Number(event.target.value)/100,audio.currentTime,.04);
 });
-const soundLabels=['Exterior','Voids','Reading Room','Stacks','Staircase'];
-const legend=document.querySelector('.zone-legend');const fifthZone=document.createElement('div');fifthZone.innerHTML='<b>05</b><span>STAIRCASE<small></small></span>';legend.append(fifthZone);
-document.querySelectorAll('.zone-legend span').forEach((element,index)=>{element.textContent=soundLabels[index].toUpperCase();const small=document.createElement('small');small.textContent='vertical space';element.append(small)});
 function route(){const page=location.hash.slice(1)||'top';document.body.classList.toggle('home-mode',page==='top');document.body.dataset.page=page;window.scrollTo(0,0)}
 function renderConsultation(data) {
   const section=document.createElement('div');

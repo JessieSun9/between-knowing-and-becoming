@@ -1,1 +1,116 @@
 .score-card{background:#10111a!important;border-color:#7e6d85!important;color:#f0eaf0!important}.score-head h3,.score-head>div>span,.score-meta,.score-bottom,.score-bottom .button,.score-bottom .text-button{color:#f0eaf0!important}.score-card canvas{box-shadow:0 0 0 1px #7e6d85!important}.tartan-key,.tartan-hint{color:#bfadbf;font:11px/1.8 monospace;letter-spacing:.07em;margin:14px 0}.tartan-live{position:absolute;right:4%;bottom:18%;z-index:6;padding:10px 14px;border-left:2px solid #dfb7e4;background:#110b1dbb;color:#f4def4;font:12px/1.5 monospace;max-width:36%}@media(max-width:800px){.tartan-live{bottom:32%;max-width:65%;font-size:10px}}
+
+/* Keep the pitch key in the live monitor, aligned with the camera grid when space allows. */
+#experience.section {
+  padding-block: clamp(2rem, 4vw, 4rem);
+}
+#experience .section-heading {
+  margin-bottom: 1.5rem;
+}
+#experience .workspace {
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, .27fr);
+  align-items: start;
+}
+#experience .camera-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(14rem, 24vw, 19rem);
+  grid-template-areas:
+    "status pitch-label"
+    "feed pitch-rows"
+    "footer footer";
+  align-content: start;
+  min-width: 0;
+}
+#experience .panel-top { grid-area: status; }
+#experience .camera-stage { grid-area: feed; align-self: start; }
+#experience .camera-footer { grid-area: footer; }
+#experience .controls { padding: clamp(1rem, 1.5vw, 1.4rem); gap: .65rem; }
+#experience .control-header h3 { font-size: clamp(1.45rem, 1.65vw, 1.75rem); line-height: 1.15; }
+#experience .controls .button { padding-inline: .7rem; }
+
+.tartan-hint { display: contents; }
+#instrumentRowsLabel {
+  grid-area: pitch-label;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  column-gap: .55rem;
+  padding: .5rem .85rem;
+  border-left: 1px solid var(--line);
+  color: #eedde9;
+  margin: 0;
+  font: 500 .75rem/1.35 'IBM Plex Mono', monospace;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+#instrumentRowsLabel span { color: #c2acc5; }
+.tartan-hint ol {
+  grid-area: pitch-rows;
+  display: grid;
+  grid-template-rows: repeat(11, minmax(min-content, 1fr));
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  background: #110c17;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tartan-hint li {
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "number title note"
+    "number instrument note";
+  align-content: center;
+  align-items: center;
+  column-gap: .45rem;
+  padding: .22rem .65rem;
+  border-bottom: 1px solid #dbc2e121;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+.tartan-hint li:last-child { border-bottom: 0; }
+.pitch-row-number { grid-area: number; color: #b5a0bb; font-size: .72rem; }
+.pitch-row-title { grid-area: title; color: #f0e5ef; font: 500 .82rem/1.2 'Manrope', sans-serif; }
+.pitch-row-instrument { grid-area: instrument; color: #c8b5c9; font-size: .72rem; }
+.pitch-row-note { grid-area: note; color: #f1c8e3; font-size: .86rem; }
+.tartan-hint li[aria-current="true"] {
+  background: #39263d;
+  box-shadow: inset 2px 0 #e9b7e5;
+}
+.tartan-hint li[aria-current="true"] .pitch-row-note { color: #fff0cc; }
+#experience .zone-legend small { color: #cbbacc; }
+
+@media (max-width: 1120px) {
+  #experience .workspace { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 650px) {
+  #experience .camera-panel { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); }
+  #experience .camera-stage { position: sticky; top: .5rem; }
+  #experience .panel-top {
+    min-height: 3.2rem;
+    height: auto;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: .15rem .5rem;
+    padding: .4rem .5rem;
+    font-size: .56rem;
+  }
+  #instrumentRowsLabel { padding-inline: .45rem; font-size: .65rem; }
+  .tartan-hint ol {
+    grid-template-rows: none;
+    align-content: start;
+    max-height: min(54vh, 24rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .tartan-hint li { padding: .22rem .35rem; column-gap: .3rem; grid-template-columns: .9rem minmax(0, 1fr) auto; }
+  .pitch-row-number { font-size: .63rem; }
+  .pitch-row-title { font-size: .73rem; }
+  .pitch-row-instrument { font-size: .65rem; }
+  .pitch-row-note { font-size: .72rem; }
+  #experience .camera-placeholder h3 { font-size: 1.1rem; }
+  #experience .camera-placeholder p { font-size: .68rem; line-height: 1.35; margin: .3rem .35rem 0; }
+  #experience .camera-placeholder .aperture { display: none; }
+  #experience .camera-footer { padding-inline: .5rem; gap: .65rem; font-size: .62rem; }
+}
