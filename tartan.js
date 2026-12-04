@@ -6,7 +6,7 @@ document.querySelector('.experience .disclaimer').textContent='The grid is a des
 document.querySelector('.score-section h2').innerHTML='A tartan, <em>uniquely yours.</em>';
 document.querySelector('.score-section .section-heading > p').textContent='Each sound event weaves a thread. Rows represent subjects; colour represents the scanned space; left to right follows the 60-second journey.';
 document.querySelector('.score-head h3').textContent='Your woven score';
-document.querySelector('.score-section .disclaimer').textContent='An interpretive tartan-inspired graphic score. Threads record detected changes and automatic continuation; they are not conventional notation or proof that a book is held in a particular space. Playback plays the same short tracks in the order they were triggered.';
+document.querySelector('.score-section .disclaimer').textContent='An interpretive tartan-inspired graphic score. Threads record detected changes and automatic continuation; they are not conventional notation or proof that a book is held in a particular space. Playback follows the recorded subjects to shift the pitch of the march.';
 const playScore=document.createElement('button');playScore.className='button line';playScore.textContent='Play woven score';document.querySelector('.score-bottom > div').prepend(playScore);
 let playbackTimers=[], playbackRequest=0;
 function stopScorePlayback(){
@@ -28,8 +28,8 @@ playScore.addEventListener('click',async()=>{
   playbackTimers.push(setTimeout(()=>sound({...event,source:'replay',continuation:event.source==='sustain'}),(event.time-first)*1000));
  });
  function finishPlayback(){
-  const remaining=motifTail-audio.currentTime;
-  if(remaining>.04){
+  const remaining=marchTail-audio.currentTime;
+  if(pendingMarch||remaining>.04){
    playbackTimers.push(setTimeout(finishPlayback,Math.max(80,remaining*1000+80)));
    return;
   }
@@ -41,11 +41,11 @@ playScore.addEventListener('click',async()=>{
 document.getElementById('reset').addEventListener('click',stopScorePlayback);
 const hint=document.createElement('div');
 hint.className='tartan-hint';
-hint.innerHTML='<p id="instrumentRowsLabel">CAMERA ROWS · TOP TO BOTTOM</p><ul aria-labelledby="instrumentRowsLabel"></ul>';
+hint.innerHTML='<p id="instrumentRowsLabel">CAMERA ROWS · LOW TO HIGH PITCH</p><ul aria-labelledby="instrumentRowsLabel"></ul>';
 const rowsLegend=hint.querySelector('ul');
 themeTracks.forEach((voice,index)=>{
   const row=document.createElement('li');
-  row.textContent=(index+1)+'. '+voice.category+' — '+voice.label;
+  row.textContent=(index+1)+'. '+voice.category+' — '+themePitch(voice)+' · '+voice.label;
   rowsLegend.append(row);
 });
 window.addEventListener('library-event',({detail:event})=>{

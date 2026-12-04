@@ -6,74 +6,72 @@ const environmentGroups = [
   [[21,0,8.8,.26],[20,.28,2.9,.27],[19,.8,4.2,.24]], // Stacks
   [[18,0,9.1,.27],[17,.12,1.3,.41]], // Staircase
 ];
-const beat = 60/108;
-const pulse = beat/2;
-const themeTracks = [
+const beat=60/108;
+const eighth=beat/2;
+const barDuration=4*beat;
+const marchRoot=69;
+const themeTracks=[
+  {category:'History and heritage',shortLabel:'History',label:'Vintage piano',kind:'piano',level:.17,pan:-.34},
+  {category:'Scotland',shortLabel:'Scotland',label:'Highland bagpipe',kind:'sample',key:'pipe',attack:.048,level:.15,pan:-.36},
   {
-    category:'History and heritage',shortLabel:'History',label:'Vintage piano',kind:'piano',level:.17,pan:-.34,
-    description:'A hushed upright-piano fragment. Its first chord falls into three uneven notes, like an old recording.',
-    notes:[[0,[48,55,64],1.2,.68],[.68,67,.83],[1.37,64,.55],[2.02,60,1.36,.82]]
+    category:'Law, politics and government',shortLabel:'Law & politics',label:'Piano and bass drum',kind:'piano',level:.16,pan:0,
+    percussion:{kind:'kick',pan:0,level:.16,beats:[0,2.5]},
   },
-  {
-    category:'Scotland',shortLabel:'Scotland',label:'Highland bagpipe',kind:'sample',key:'pipe',attack:.085,level:.12,pan:-.46,
-    description:'A short chanter call holds, lifts and settles into a lower note.',
-    notes:[[0,67,1.0],[1,72,.43,.76],[1.5,67,1.35,.86]]
-  },
-  {
-    category:'Law, politics and government',shortLabel:'Law & politics',label:'Deep bass drum',kind:'kick',level:.28,pan:0,
-    description:'Three low drum strokes mark a steady pulse, with the middle one held back.',
-    notes:[[0,0,.64],[1,0,.53,.57],[2.5,0,.66,.84]]
-  },
-  {
-    category:'Art, architecture and visual culture',shortLabel:'Art & architecture',label:'Fiddle',kind:'sample',key:'violin',attack:.062,level:.20,pan:.32,
-    description:'A brief bowed phrase rises, takes a breath and answers in a lower register.',
-    notes:[[0,67,.72],[.75,72,.62,.87],[1.5,76,.82],[2.75,69,1.16,.76]]
-  },
+  {category:'Art, architecture and visual culture',shortLabel:'Art & architecture',label:'Fiddle',kind:'sample',key:'violin',attack:.040,level:.22,pan:.30},
   {
     category:'Religion and belief',shortLabel:'Belief',label:'High hymn vocal',kind:'vocal',level:.13,pan:.16,
     vowel:[[810,1,180],[1220,.62,220],[2850,.24,390]],vibrato:23,attack:.19,
-    description:'A high, wordless ah unfolds in long, connected hymn-like notes.',
-    notes:[[0,79,1.45],[1.32,76,1.28,.88],[2.47,72,1.68,.77]]
   },
+  {category:'Fiction and stories',shortLabel:'Fiction',label:'Plucked harp',kind:'sample',key:'harp',attack:.012,level:.19,pan:-.28},
+  {category:'Travel, geography and place',shortLabel:'Travel & place',label:'Wind chimes',kind:'chime',level:.13,pan:.40},
   {
-    category:'Fiction and stories',shortLabel:'Fiction',label:'Plucked harp',kind:'sample',key:'harp',attack:.012,level:.19,pan:-.28,
-    description:'An open question in plucked strings, followed by a lower answering note.',
-    notes:[[0,60,.72],[.5,67,.74,.82],[1,72,1.24],[2,64,1.12,.76]]
+    category:'Science, technology and medicine',shortLabel:'Science & medicine',label:'Dulcimer and snare',kind:'dulcimer',level:.15,pan:.18,
+    percussion:{kind:'snare',pan:.27,level:.17,beats:[.5,1.75,2.5,3.5]},
   },
-  {
-    category:'Travel, geography and place',shortLabel:'Travel & place',label:'Wind chimes',kind:'chime',level:.145,pan:.48,
-    description:'Three loose chime strikes ring past one another, with a different note at each strike.',
-    notes:[[0,84,2.2],[.62,91,1.82,.76],[1.43,88,2.21,.67]]
-  },
-  {
-    category:'Science, technology and medicine',shortLabel:'Science & medicine',label:'Light snare',kind:'snare',level:.29,pan:.24,
-    description:'A crisp small-drum pattern leaves gaps between its onbeat and offbeat taps.',
-    notes:[[.5,0,.28],[1.25,0,.19,.48],[1.75,0,.23,.68],[2.5,0,.34,.86]]
-  },
-  {
-    category:'Poetry, ballads and verse',shortLabel:'Poetry & verse',label:'Hammered dulcimer',kind:'dulcimer',level:.15,pan:-.14,
-    description:'Short hammered notes make a long–short, long–short line.',
-    notes:[[0,72,.73],[.75,76,.28,.72],[1,79,.81],[1.75,76,.28,.66],[2,72,1.05,.83]]
-  },
-  {
-    category:'Music and song',shortLabel:'Music & song',label:'Do–re–mi scale',kind:'musicBox',level:.15,pan:0,oneShot:true,
-    description:'Seven quick notes ascend once per gesture: do, re, mi, fa, sol, la, si.',
-    notes:[72,74,76,77,79,81,83].map((note,index)=>[index*.25,note,index===6?.4:.28])
-  },
+  {category:'Poetry, ballads and verse',shortLabel:'Poetry & verse',label:'Hammered dulcimer',kind:'dulcimer',level:.15,pan:-.14},
+  {category:'Music and song',shortLabel:'Music & song',label:'Music box',kind:'musicBox',level:.15,pan:0},
   {
     category:'Children and young people',shortLabel:'Children & youth',label:'Childlike la-la vocal',kind:'vocal',level:.135,pan:.27,
     vowel:[[530,1,170],[1750,.53,310],[3100,.13,510]],vibrato:10,attack:.075,
-    description:'A light, childlike wordless la-la phrase skips up, pauses and comes back down.',
-    notes:[[0,76,.49],[.5,79,.49,.85],[1,81,.67],[2,79,.45,.82],[2.5,76,.8,.76]]
   },
-];
+].map((theme,index)=>({...theme,root:marchRoot+index-5}));
+
+const noteNames=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const themePitch=track=>noteNames[track.root%12]+(Math.floor(track.root/12)-1);
 const categoryNames=themeTracks.map(track=>track.category);
 const subjectRowCount=categoryNames.length;
 const subjectRowAt=y=>Math.min(subjectRowCount-1,Math.max(0,Math.floor(y*subjectRowCount)));
+
+// Scotland the Brave, traditional march. Intervals from A and lengths in eighth notes.
+// Melody from John Chambers' bagpipe collection, with grace notes omitted.
+const marchOpening = [
+  [0,2],[0,1.5],[2,.5],[4,1],[0,1],[4,1],[7,1],
+  [12,2],[12,2],[12,1],[7,1],[4,1],[0,1],
+  [5,2],[9,1.5],[5,.5],[4,1],[7,1],[4,1],[0,1]
+];
+const marchPhrases = [
+  [...marchOpening,[2,2],[7,2],[7,1.5],[9,.5],[7,.5],[5,.5],[4,.5],[2,.5]],
+  [...marchOpening,[2,2],[0,1.5],[2,.5],[0,2],[4,1],[7,1]],
+  [[12,2],[12,2],[12,1],[7,1],[4,1],[0,1],
+   [12,2],[12,2],[12,1],[7,1],[4,1],[7,1],
+   [12,2],[12,1.5],[10,.5],[9,2],[12,1.5],[10,.5],
+   [9,1],[12,1],[10,1],[9,1],[7,1],[5,1],[4,1],[2,1]],
+  [...marchOpening,[2,2],[0,1.5],[2,.5],[0,4]]
+];
+const marchBars=marchPhrases.flatMap(phrase=>{
+  const bars=Array.from({length:4},()=>[]);
+  let elapsed=0;
+  for(const note of phrase) {
+    bars[Math.floor(elapsed/8)].push(note);
+    elapsed+=note[1];
+  }
+  return bars;
+});
+
 const musicSources=new Set();
-const trackEnds=Array(subjectRowCount).fill(0);
 const harmonicWaves=new Map();
-let noteBank=null, pulseOrigin=null, motifTail=0, drumNoise=null;
+let noteBank=null, drumNoise=null;
+let marchIndex=0, marchTail=0, marchPickup=true, pendingMarch=null, marchTimer=null;
 let spaceMix=null, cameraSpaceCandidate=null;
 
 async function loadNoteBank() {
@@ -99,9 +97,10 @@ function trackMusic(node, at, stopAt, offset=0) {
 }
 
 function resetMusic() {
-  pulseOrigin=null;
-  motifTail=0;
-  trackEnds.fill(0);
+  clearTimeout(marchTimer);
+  pendingMarch=marchTimer=null;
+  marchIndex=marchTail=0;
+  marchPickup=true;
   spaceMix=cameraSpaceCandidate=null;
   for (const source of musicSources) source.stop();
   musicSources.clear();
@@ -304,48 +303,65 @@ function playDrum(track, at, duration, level) {
   oscillator(at,duration*.65,174,'sine',body);
 }
 
-function playThemeUnit(track, at, strength) {
-  let end=at;
-  for(const [offset,pitches,length,accent=1] of track.notes) {
-    const start=at+offset*beat, duration=length*beat;
-    const level=track.level*strength*accent;
-    end=Math.max(end,start+duration);
-    if(track.kind==='kick'||track.kind==='snare') {
-      playDrum(track,start,duration,level);
-      continue;
-    }
-    const notes=[pitches].flat();
-    notes.forEach(pitch=>playTunedNote(track,pitch,start,duration,level/Math.sqrt(notes.length)));
+function playMarchBar(track, index, at, strength, pickup=false) {
+  const notes=marchBars[index];
+  let start=at;
+  const level=track.level*strength;
+  if(pickup) {
+    playTunedNote(track,track.root+7,at,eighth*.88,level*.76);
+    start+=eighth;
   }
-  return end;
+  let elapsed=0;
+  for(const [interval,length] of notes) {
+    const accent=elapsed%4===0?1:.84;
+    playTunedNote(track,track.root+interval,start+elapsed*eighth,length*eighth*.93,level*accent);
+    elapsed+=length;
+  }
+  if(track.percussion) {
+    for(const offset of track.percussion.beats) {
+      const duration=Math.min(.31,(4-offset)*beat);
+      playDrum(track.percussion,start+offset*beat,duration,track.percussion.level*strength);
+    }
+  }
+  return start+barDuration;
 }
 
-function scheduleThemeTrack(index,strength) {
-  const earliest=audio.currentTime+.022;
-  pulseOrigin??=earliest;
-  const ticks=Math.max(0,Math.ceil((earliest-pulseOrigin)/pulse-.00001));
-  const at=pulseOrigin+ticks*pulse;
-  if(at<trackEnds[index]-.012)return false;
-  trackEnds[index]=playThemeUnit(themeTracks[index],at,strength);
-  motifTail=Math.max(motifTail,trackEnds[index]);
-  return true;
+function advanceMarch(next, at) {
+  const track=themeTracks[next.index];
+  marchTail=playMarchBar(track,marchIndex,at,next.strength,marchPickup);
+  marchPickup=false;
+  marchIndex=(marchIndex+1)%marchBars.length;
+  if(next.source!=='replay')document.getElementById('audioStatus').textContent=themePitch(track)+' · '+track.label+' · '+track.category;
 }
 
 function sound(event) {
   if(!audio||!soundBuffers||!noteBank)return;
-  const {zone,intensity:density,usage,source='live'}=event;
+  const {zone,intensity:density=0,usage=0,source='live'}=event;
   const category=event.category??categoryNames[event.categoryIndex];
   const index=categoryNames.indexOf(category);
   if(index<0)return;
   if(source==='replay'||source==='simulation')followSpace(zone,event.activity??.6);
   if(source==='sustain'&&spaceMix)followSpace(spaceMix.zone,.24);
-  const track=themeTracks[index];
-  if((source==='sustain'||event.continuation)&&track.oneShot)return;
-  if(!scheduleThemeTrack(index,.66+.16*density+.18*usage))return;
-  if(source!=='replay')document.getElementById('audioStatus').textContent=track.label+' · '+track.category;
+
+  const continuation=source==='sustain'||event.continuation;
+  const next={index,source,continuation,strength:.66+.16*density+.18*usage};
+  const earliest=audio.currentTime+.025;
+  if(marchTimer===null&&marchTail<=earliest) {
+    advanceMarch(next,earliest);
+    return;
+  }
+  // A real gesture takes precedence over the automatic continuation at this bar line.
+  if(!pendingMarch||!continuation||pendingMarch.continuation)pendingMarch=next;
+  if(marchTimer!==null)return;
+  marchTimer=setTimeout(()=>{
+    const queued=pendingMarch;
+    pendingMarch=marchTimer=null;
+    if(!queued)return;
+    const journeyEnded=journeyStart===null||performance.now()-journeyStart>=journeyDuration;
+    if(queued.source==='replay'||!journeyEnded)advanceMarch(queued,Math.max(marchTail,audio.currentTime+.018));
+  },Math.max(0,(marchTail-earliest)*1000));
 }
 
-function previewInstrument(subjectIndex,at,layered=false) {
-  if(layered)scheduleThemeTrack(subjectIndex,.95);
-  else playThemeUnit(themeTracks[subjectIndex],at,.95);
+function previewInstrument(subjectIndex,at) {
+  playMarchBar(themeTracks[subjectIndex],0,at,.95,true);
 }

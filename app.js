@@ -53,13 +53,12 @@ const densityMaps=[];fetch('clouds.json').then(response=>response.json()).then(c
 function densityAt(zone,x,y){let map=densityMaps[zone];if(!map)return 0;let column=Math.min(11,Math.max(0,Math.floor(x*12))),row=Math.min(11,Math.max(0,Math.floor((1-y)*12)));return Math.log1p(map.grid[row*12+column])/Math.log1p(map.max)}
 let ambientAnchor={zone:0,x:.5,y:.5,lastMotion:0};
 const lastCellEvent=Array(names.length*subjectRowCount).fill(-Infinity);
-setInterval(()=>{if(active&&baseline&&journeyStart!==null&&performance.now()-ambientAnchor.lastMotion>650){addEvent(ambientAnchor.zone,.15,'sustain',ambientAnchor.x,ambientAnchor.y)}},200);
+setInterval(()=>{if(active&&baseline&&journeyStart!==null&&ambientAnchor.lastMotion>0&&performance.now()-ambientAnchor.lastMotion>650){addEvent(ambientAnchor.zone,.15,'sustain',ambientAnchor.x,ambientAnchor.y)}},200);
 let consultationData=null;fetch('consultation-data.json?v=11').then(response=>response.json()).then(data=>{renderConsultation(data);consultationData=data}).catch(()=>document.getElementById('audioStatus').textContent='Consultation data unavailable');
 function addEvent(zone,intensity,source,x=.5,y=.5) {
   const now=performance.now();
   if(journeyStart===null||now-journeyStart>=journeyDuration||!soundBuffers||!densityMaps[zone]||!consultationData)return;
   const categoryIndex=subjectRowAt(y);
-  if(source==='sustain'&&themeTracks[categoryIndex].oneShot)return;
   const cell=zone*subjectRowCount+categoryIndex;
   const year=2019+Math.min(4,Math.floor((now-journeyStart)/12000));
   const category=categoryNames[categoryIndex];

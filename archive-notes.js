@@ -8,23 +8,13 @@ soundGuide.innerHTML = `
   <p>Hear the original project recordings for each space on their own. The longer sound starts first and the shorter details enter at different points, leaving room for each to be heard.</p>
   <p>A soft window-rain recording carries through the site. Adapted into a seamless loop from <a href="https://freesound.org/people/SignatureSoundsOrg/sounds/869851/">Rain Hitting Window 9 by SignatureSoundsOrg (CC0)</a>.</p>
   <div id="space-sounds" class="sound-rows"></div>
-  <h4>Eleven subjects, eleven tracks</h4>
-  <p>Hear each short unit on its own, or switch on layering and tap Listen on several tracks to hear how they fit together.</p>
-  <p><button type="button" class="button line" id="layerThemeSounds" aria-pressed="false">Layer previews</button></p>
+  <h4>Scotland the Brave</h4>
+  <p>The eleven subject rows span E4 to D5, one semitone apart. A gesture plays the next bar of the march. Move to another row and the next bar rises or falls in pitch, with the instrument of that row. Tap Listen to compare the opening in each register.</p>
   <div id="theme-sounds" class="sound-rows"></div>
-  <h4>A shared pulse</h4>
-  <p>Each theme has its own notes or rhythm. The tracks start on a shared 108 BPM pulse, so drums, voices and melodic fragments can overlap. The seven-note scale plays once per gesture.</p>
-  <p>Five twelve-second windows represent 2019 to 2023. Annual consultation counts influence trigger spacing and track volume. Local LiDAR density influences loudness and woven band width. The ambience follows movement across the spaces.</p>
+  <p>The march runs at 108 BPM. Five twelve-second windows represent 2019 to 2023. Annual consultation counts influence trigger spacing and volume. Local LiDAR density influences loudness and woven band width. The ambience follows movement across the spaces.</p>
+  <p><a href="https://abcnotation.com/tunePage?a=trillian.mit.edu%2F~jc%2Fmusic%2Fabc%2Fsrc%2Fjcabc2ps%2Fabc%2Fbagpipe%2F0001">Scotland the Brave, bagpipe transcription in John Chambers’ collection</a>.</p>
   <p>The harp and fiddle use notes from the project team’s recordings. The pipes use a <a href="https://freesound.org/people/IowaSpaceWizard/sounds/527268/">Highland bagpipe chanter recording by IowaSpaceWizard (CC0)</a>. The piano, drums, chimes, dulcimer, music box and both wordless voices are synthesised in the browser.</p>`;
 storyCopy.append(soundGuide);
-const layerThemeSounds=document.getElementById('layerThemeSounds');
-layerThemeSounds.addEventListener('click',()=>{
-  const enabled=layerThemeSounds.getAttribute('aria-pressed')!=='true';
-  layerThemeSounds.setAttribute('aria-pressed',String(enabled));
-  layerThemeSounds.textContent=enabled?'Layer previews · on':'Layer previews';
-  stopScorePlayback();
-});
-
 const spatialSounds = [
   ['Berry red','Heavy door, bell-like chime and outdoor tonal texture','A door marks the threshold between the street and the collection. The berry-red thread takes its cue from the warmth of the stone façade.'],
   ['Heather violet','Brook, taps and pipe resonance','Water suggests a space felt through echoes and movement. Violet gives the subsurface voids the cold depth of shadow.'],
@@ -55,9 +45,8 @@ function soundRow(container, label, detail, rationale, preview, colour) {
   button.setAttribute('aria-label','Listen to '+label);
   button.addEventListener('click',async()=>{
     if (!await startAudio()) return;
-    const layered=container==='theme-sounds'&&layerThemeSounds.getAttribute('aria-pressed')==='true';
-    if(!layered||playbackTimers.length)stopScorePlayback();
-    preview(audio.currentTime+.03,layered);
+    stopScorePlayback();
+    preview(audio.currentTime+.03);
   });
   row.append(heading,name,copy,button);
   document.getElementById(container).append(row);
@@ -66,8 +55,8 @@ spatialSounds.forEach(([colour,clips,reason],zone)=>{
   soundRow('space-sounds',names[zone],colour+' · '+clips,reason,at=>playEnvironment(zone,at,{isolated:true}),'rgb('+yarnColours[zone].join(',')+')');
 });
 themeTracks.forEach((track,subjectIndex)=>{
-  soundRow('theme-sounds',track.category,track.label,track.description,
-    (at,layered)=>previewInstrument(subjectIndex,at,layered));
+  soundRow('theme-sounds',track.category,themePitch(track)+' · '+track.label,
+    'The opening bar in this subject’s register.',at=>previewInstrument(subjectIndex,at));
 });
 
 const afterword = document.createElement('div');
@@ -89,7 +78,7 @@ weaveGuide.innerHTML = `
     <div><dt>Crossings · 2/2 twill</dt><dd>Each weft thread goes over two warp threads and under two. The next row shifts by one thread, giving the surface its diagonal texture. Crossings between different colours blend their shades.</dd></div>
   </dl>
   <p>Coloured bands so far, before mirroring <span id="weaveSequence" class="weave-sequence"></span></p>
-  <p>The timeline keeps the finer detail. Read across for time and look at the eleven rows for the collection themes that triggered the tracks.</p>
+  <p>The timeline keeps the finer detail. Read across for time and look at the eleven rows for the collection themes that set the melody’s pitch.</p>
   <p><a href="https://www.tartanregister.gov.uk/threadcount">Scottish Register of Tartans · threadcount and weaving</a></p>
 `;
 const dotKey=document.createElement('div');

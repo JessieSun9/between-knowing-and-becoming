@@ -78,7 +78,7 @@ function renderConsultation(data) {
   section.innerHTML=`
     <h3>Listening to consultation data</h3>
     <p>${format(data.records)} records · ${format(data.loans)} consultations · ${format(data.unique_bibliographic_ids)} bibliographic IDs · ${format(data.unique_barcodes)} item barcodes</p>
-    <p>The 60-second journey spends 12 seconds in each year. A row selects a short sound track. In that year, more consultations for the theme narrow the interval between events and raise the track level.</p>
+    <p>The 60-second journey spends 12 seconds in each year. A row sets the pitch and instrument for the next bar of Scotland the Brave. More consultations for the theme narrow the interval between events and raise its volume.</p>
     <div class="data-table" tabindex="0" aria-label="Annual consultation counts"><table>
       <thead><tr><th scope="col">Theme</th>${years.map(year=>`<th scope="col">${year}</th>`).join('')}<th scope="col">Total</th></tr></thead>
       <tbody>${tableRow('All consultations',years.map(year=>data.annual_coverage[year].loans))}${themeRows}</tbody>
