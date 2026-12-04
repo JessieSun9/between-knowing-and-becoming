@@ -63,7 +63,6 @@ const afterword = document.createElement('div');
 afterword.className = 'archive-afterword';
 afterword.innerHTML = '<h3>What will another reader encounter?</h3><p>A library preserves books and recordings alongside newer forms such as websites and datasets. Between Knowing and Becoming gives a fleeting gesture a form that can be kept. Replay your encounter here or download the pattern as an image.</p><p>Inspired by the exhibition’s question about what a library might collect for readers a century from now.</p>';
 storyCopy.append(afterword);
-document.querySelector('.score-section .section-heading > p').textContent = 'The pattern you saw on the building is your woven score. Read the repeated cloth above and follow the individual sounds in the timeline below.';
 document.querySelector('.record-copy p').textContent = 'Replay an encounter that lasts beyond the moment.';
 
 const weaveGuide = document.createElement('section');

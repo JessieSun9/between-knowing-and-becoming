@@ -1,5 +1,5 @@
 // The tartan is an interpretive visual score, not a named historical sett.
-const tartanStyle=document.createElement('link');tartanStyle.rel='stylesheet';tartanStyle.href='tartan.css?v=camera-screen1';document.head.append(tartanStyle);
+const tartanStyle=document.createElement('link');tartanStyle.rel='stylesheet';tartanStyle.href='tartan.css?v=score-first1';document.head.append(tartanStyle);
 const sessionDock=document.querySelector('#experience .controls');
 const sessionSettings=document.getElementById('sessionSettings');
 sessionSettings.addEventListener('click',()=>{
@@ -14,8 +14,6 @@ document.querySelector('.camera-footer span:last-child').textContent=names.lengt
 document.querySelector('.experience .section-heading > p').textContent='Align the camera with the installation: five columns represent the scanned spaces, and eleven rows represent collection subjects. Capture a still background, then let movement activate their intersections.';
 document.querySelector('.experience .disclaimer').textContent='The grid is a design mapping. The camera detects changes in each region; hands, shadows and light can trigger it as well as sand. It does not detect individual grains.';
 document.querySelector('.score-section h2').innerHTML='A tartan, <em>uniquely yours.</em>';
-document.querySelector('.score-section .section-heading > p').textContent='Each sound event weaves a thread. Rows represent subjects; colour represents the scanned space; left to right follows the 60-second journey.';
-document.querySelector('.score-head h3').textContent='Your woven score';
 document.querySelector('.score-section .disclaimer').textContent='An interpretive tartan-inspired graphic score. Threads record detected changes and automatic continuation; they are not conventional notation or proof that a book is held in a particular space. Playback follows the recorded subjects to shift the pitch of the march.';
 const playScore=document.createElement('button');playScore.className='button line';playScore.textContent='Play woven score';document.querySelector('.score-bottom > div').prepend(playScore);
 let playbackTimers=[], playbackRequest=0;

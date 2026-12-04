@@ -1,4 +1,66 @@
-#dreamField{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}body{background:#06040a!important}body.home-mode .hero{background:radial-gradient(ellipse at 62% 45%,#29162d99 0%,#10091988 42%,#06040a99 80%)!important}#wovenAtmosphere{opacity:.8}body.home-mode .hero-visual{z-index:2}.hero-copy,.woven-reveal,.head-caption,.woven-chapter{isolation:isolate}.woven-reveal{backdrop-filter:blur(10px)!important}body:not(.home-mode) main>.section{background:linear-gradient(115deg,#0a0710e8,#100b17dd)!important;position:relative}header,main,footer{z-index:1}.score-card,.controls,.camera-panel{background:#120d18d9!important;backdrop-filter:blur(12px)}.score-card{border-color:#a589ab66!important}.sound-map{color:#b9a3b8!important;font:11px/1.8 monospace!important;letter-spacing:.05em}.gramophone{display:flex;align-items:center;gap:clamp(24px,4vw,65px);padding:18px 0 35px;border-bottom:1px solid #d8bdca38;margin-bottom:28px}.record-button{position:relative;width:clamp(150px,19vw,250px);aspect-ratio:1;border:0;padding:0;background:transparent;cursor:pointer;flex:none}.record-disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#151019 0 2px,#3a293a 3px,#151019 4px 7px);box-shadow:0 0 35px #c897c233,0 0 0 1px #b894b360;display:grid;place-items:center}.record-label{border:1px solid #ead5caaa;background:#e5d3c6;color:#291b26;border-radius:50%;width:35%;aspect-ratio:1;display:grid;place-content:center;text-align:center;font:9px/1.3 monospace;letter-spacing:.08em}.record-label small{font-size:7px}.record-arm{position:absolute;top:-3%;right:-7%;width:42%;height:4px;transform-origin:95% 50%;transform:rotate(-55deg);background:#dac6bb;box-shadow:0 0 8px #ecd5bc;transition:transform 1s}.gramophone.is-playing .record-arm{transform:rotate(-18deg)}.gramophone.is-playing .record-disc{animation:record-spin 8s linear infinite}@keyframes record-spin{to{transform:rotate(360deg)}}.record-copy span,.record-copy small{font:10px/1.5 monospace;letter-spacing:.14em;color:#b9a3b3}.record-copy strong{display:block;font:400 clamp(30px,3vw,52px)/1 'Cormorant Garamond',Georgia,serif;color:#f2e5dd;margin:15px 0}.record-copy strong em{color:#d9bbca}.record-copy p{font:12px/1.7 monospace;color:#c5b4ba;margin-bottom:10px}@media(max-width:700px){.gramophone{gap:22px}.record-button{width:130px}.record-copy strong{font-size:30px}.record-copy p{font-size:10px}}@media(prefers-reduced-motion:reduce){.gramophone.is-playing .record-disc{animation:none}}
+#dreamField{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}body{background:#06040a!important}body.home-mode .hero{background:radial-gradient(ellipse at 62% 45%,#29162d99 0%,#10091988 42%,#06040a99 80%)!important}#wovenAtmosphere{opacity:.8}body.home-mode .hero-visual{z-index:2}.hero-copy,.woven-reveal,.head-caption,.woven-chapter{isolation:isolate}.woven-reveal{backdrop-filter:blur(10px)!important}body:not(.home-mode) main>.section{background:linear-gradient(115deg,#0a0710e8,#100b17dd)!important;position:relative}header,main,footer{z-index:1}.score-card,.controls,.camera-panel{background:#120d18d9!important;backdrop-filter:blur(12px)}.score-card{border-color:#a589ab66!important}.sound-map{color:#b9a3b8!important;font:11px/1.8 monospace!important;letter-spacing:.05em}
+.gramophone {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 1.6rem);
+  margin-block: 1.45rem;
+  padding-block: 1rem;
+  border-block: 1px solid #d8bdca38;
+}
+.record-button {
+  position: relative;
+  width: clamp(3.75rem, 7vw, 5.5rem);
+  aspect-ratio: 1;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  flex: none;
+}
+.record-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle,#151019 0 2px,#3a293a 3px,#151019 4px 5px);
+  box-shadow: 0 0 0 1px #b894b360;
+  display: grid;
+  place-items: center;
+}
+.record-label {
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle,#291b26 0 11%,#e5d3c6 12% 100%);
+}
+.record-arm {
+  position: absolute;
+  top: 0;
+  right: -5%;
+  width: 42%;
+  height: 2px;
+  transform-origin: 95% 50%;
+  transform: rotate(-55deg);
+  background: #dac6bb;
+  transition: transform 1s;
+}
+.gramophone.is-playing .record-arm { transform: rotate(-18deg); }
+.gramophone.is-playing .record-disc { animation: record-spin 8s linear infinite; }
+@keyframes record-spin { to { transform: rotate(360deg); } }
+.record-copy span, .record-copy small {
+  color: #b9a3b3;
+  font: .68rem/1.5 monospace;
+  letter-spacing: .1em;
+}
+.record-copy strong {
+  display: block;
+  margin-block: .2rem;
+  color: #f2e5dd;
+  font: 400 clamp(1.2rem,2.2vw,1.8rem)/1.15 'Cormorant Garamond',Georgia,serif;
+}
+.record-copy strong em { color: #d9bbca; }
+.record-copy p { font: .75rem/1.5 monospace; color: #c5b4ba; }
+@media (prefers-reduced-motion: reduce) { .gramophone.is-playing .record-disc { animation: none; } }
+
 
 /* Building geometry has the full stage. Text sits in legible pockets above it. */
 body.home-mode #detailedCloud {

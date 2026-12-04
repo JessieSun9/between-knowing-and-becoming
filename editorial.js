@@ -3,7 +3,6 @@ document.querySelector('.hero .eyebrow').innerHTML='<span class="dot"></span> AN
 const heroLinks=document.querySelectorAll('.hero-copy .actions a');heroLinks[0].textContent='Prepare your encounter';heroLinks[1].textContent='Explore the idea';
 document.querySelector('.experience .section-heading > p').textContent='Connect a camera and capture a still scene. As sand moves through the frame, each detected change becomes a sound and a mark in your score.';
 document.querySelector('.experience .disclaimer').textContent='The camera responds to changes in the image, including light and shadow. Space and sound are interpretive mappings rather than precise measurements of individual grains.';
-document.querySelector('.score-section .section-heading > p').textContent='Each point holds a moment of sound. Together, they trace a path that belongs to this encounter alone.';
 document.querySelector('.story-copy > p').textContent='The library begins as a constellation of surfaces captured in LiDAR data. Reimagined as a physical structure, its points become a path for sand, light, and human discovery.';
 function updateNavigation(){const active=location.hash||'#top';document.querySelectorAll('nav a').forEach(link=>{if(link.getAttribute('href')===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')})}window.addEventListener('hashchange',updateNavigation);updateNavigation();
 const retroStyle=document.createElement('link');retroStyle.rel='stylesheet';retroStyle.href='telegraph.css';document.head.append(retroStyle);

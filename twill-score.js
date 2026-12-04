@@ -6,6 +6,7 @@ const charcoal = [17,19,29];
 const linen = [222,205,175];
 const clothTile = document.createElement('canvas');
 const clothContext = clothTile.getContext('2d');
+const previewTile = document.createElement('canvas');
 let clothRevision = 0;
 let clothPixels;
 let clothSignature;
@@ -27,14 +28,12 @@ function settleThreads(events) {
   return [...half,...half.slice().reverse()];
 }
 
-function buildTwill(swatch) {
-  const signature=JSON.stringify(swatch);
-  if(signature===clothSignature)return;
+function renderTwillTile(swatch, context) {
   const yarns = swatch.flatMap(([colour,count]) => Array(count).fill(colour));
   const yarnWidth = Math.max(1,Math.min(2.35,164/yarns.length));
   const tileSize = Math.max(40,Math.round(yarns.length*yarnWidth));
-  clothTile.width = clothTile.height = tileSize;
-  const tile = clothContext.createImageData(tileSize,tileSize);
+  context.canvas.width = context.canvas.height = tileSize;
+  const tile = context.createImageData(tileSize,tileSize);
   for (let row=0;row<tileSize;row++) {
     const weft = row*yarns.length/tileSize;
     for (let col=0;col<tileSize;col++) {
@@ -49,19 +48,28 @@ function buildTwill(swatch) {
       tile.data[at+3]=255;
     }
   }
-  clothContext.putImageData(tile,0,0);
-  clothPixels = tile;
+  context.putImageData(tile,0,0);
+  return tile;
+}
+
+const previewBands = [[charcoal,10],[[72,62,77],18],[[123,105,115],2],[[45,39,55],10]];
+renderTwillTile([...previewBands,...previewBands.slice().reverse()],previewTile.getContext('2d'));
+
+function buildTwill(swatch) {
+  const signature=JSON.stringify(swatch);
+  if(signature===clothSignature)return;
+  clothPixels = renderTwillTile(swatch,clothContext);
   clothSignature = signature;
   clothRevision++;
 }
 
-function drawTwill(context, x, y, width, height) {
+function drawTwill(context, x, y, width, height, tile) {
   context.save();
   context.translate(x,y);
   const repeatSize = Math.min(width/3,height*.80);
-  const pattern = context.createPattern(clothTile,'repeat');
+  const pattern = context.createPattern(tile,'repeat');
   if (pattern) {
-    pattern.setTransform(new DOMMatrix().scale(repeatSize/clothTile.width));
+    pattern.setTransform(new DOMMatrix().scale(repeatSize/tile.width));
     context.fillStyle = pattern;
     context.fillRect(0,0,width,height);
   }
@@ -90,18 +98,11 @@ function drawScore(){
   c.fillRect(0,0,w,h);
   c.font='15px "Special Elite","Courier New",monospace';
   c.fillStyle='#d6bcbe';
-  c.fillText('WOVEN SWATCH',45,30);
+  c.fillText(events.length?'WOVEN SWATCH':'WOVEN SWATCH · PREVIEW',45,30);
   const swatch = settleThreads(events);
   buildTwill(swatch);
-  drawTwill(c,45,45,w-90,top-69);
-  if (!events.length) {
-    c.fillStyle='#100d16dd';
-    c.fillRect(w/2-190,top/2-6,380,40);
-    c.fillStyle='#e6cfda';
-    c.textAlign='center';
-    c.fillText('Your first encounter adds colour.',w/2,top/2+19);
-    c.textAlign='left';
-  }
+  drawTwill(c,45,45,w-90,top-69,events.length?clothTile:previewTile);
+  $('scorePreviewNote').hidden=events.length>0;
   themeTracks.forEach((voice,row)=>{
     const y=top+(row+.5)*(bottom-top)/subjectRowCount;
     c.strokeStyle='#bda6c350';
