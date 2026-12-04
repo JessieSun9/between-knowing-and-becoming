@@ -85,6 +85,12 @@ const cameraWidth=analysis.width;
 const cameraHeight=analysis.height;
 const cellWidth=cameraWidth/names.length;
 const cellHeight=cameraHeight/subjectRowCount;
+const cameraPanel=video.closest('.camera-panel');
+video.addEventListener('resize',()=>{
+  if(video.videoWidth&&video.videoHeight) {
+    cameraPanel.style.setProperty('--camera-aspect',video.videoWidth/video.videoHeight);
+  }
+});
 
 function drawCameraGrid(simulation=false) {
   overlay.width=cameraWidth;
@@ -94,7 +100,7 @@ function drawCameraGrid(simulation=false) {
     guide.fillStyle='#171b16';
     guide.fillRect(0,0,cameraWidth,cameraHeight);
   }
-  guide.strokeStyle='rgba(230,210,220,.45)';
+  guide.strokeStyle=simulation?'rgba(230,210,220,.28)':'rgba(230,210,220,.16)';
   guide.beginPath();
   for(let zone=1;zone<names.length;zone++) {
     guide.moveTo(zone*cellWidth,0);

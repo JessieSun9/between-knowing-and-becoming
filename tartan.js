@@ -1,5 +1,15 @@
 // The tartan is an interpretive visual score, not a named historical sett.
-const tartanStyle=document.createElement('link');tartanStyle.rel='stylesheet';tartanStyle.href='tartan.css?v=camera-frame1';document.head.append(tartanStyle);
+const tartanStyle=document.createElement('link');tartanStyle.rel='stylesheet';tartanStyle.href='tartan.css?v=camera-screen1';document.head.append(tartanStyle);
+const sessionDock=document.querySelector('#experience .controls');
+const sessionSettings=document.getElementById('sessionSettings');
+sessionSettings.addEventListener('click',()=>{
+  const expanded=sessionSettings.getAttribute('aria-expanded')==='true';
+  sessionSettings.setAttribute('aria-expanded',String(!expanded));
+});
+new ResizeObserver(()=>{
+  const height=sessionDock.offsetHeight;
+  if(height) document.documentElement.style.setProperty('--session-height',height+'px');
+}).observe(sessionDock);
 document.querySelector('.camera-footer span:last-child').textContent=names.length+' SPACES × '+subjectRowCount+' SUBJECTS';
 document.querySelector('.experience .section-heading > p').textContent='Align the camera with the installation: five columns represent the scanned spaces, and eleven rows represent collection subjects. Capture a still background, then let movement activate their intersections.';
 document.querySelector('.experience .disclaimer').textContent='The grid is a design mapping. The camera detects changes in each region; hands, shadows and light can trigger it as well as sand. It does not detect individual grains.';
@@ -69,12 +79,6 @@ window.addEventListener('library-event',({detail:event})=>{
   const row=rowsLegend.children[event.categoryIndex];
   if(!row)return;
   row.setAttribute('aria-current','true');
-  if(rowsLegend.clientHeight&&rowsLegend.scrollHeight>rowsLegend.clientHeight) {
-    const listBounds=rowsLegend.getBoundingClientRect();
-    const rowBounds=row.getBoundingClientRect();
-    if(rowBounds.bottom>listBounds.bottom) rowsLegend.scrollTop+=rowBounds.bottom-listBounds.bottom;
-    else if(rowBounds.top<listBounds.top) rowsLegend.scrollTop-=listBounds.top-rowBounds.top;
-  }
 });
 window.addEventListener('journey-start',clearCameraHighlight);
 document.getElementById('reset').addEventListener('click',clearCameraHighlight);
