@@ -1,4 +1,4 @@
-const dreamCss=document.createElement('link');dreamCss.rel='stylesheet';dreamCss.href='dreamscape.css?v=score-first1';document.head.append(dreamCss);
+const dreamCss=document.createElement('link');dreamCss.rel='stylesheet';dreamCss.href='dreamscape.css?v=guide-type1';document.head.append(dreamCss);
 // A shared, screen-sized particle field continues across the site's pages.
 const dreamCanvas=document.createElement('canvas');dreamCanvas.id='dreamField';dreamCanvas.setAttribute('aria-hidden','true');document.body.prepend(dreamCanvas);const dreamCtx=dreamCanvas.getContext('2d');
 const dust=Array.from({length:900},(_,i)=>({x:Math.random(),y:Math.random(),depth:.3+Math.random(),phase:Math.random()*7,size:Math.random()*1.3+.3}));
