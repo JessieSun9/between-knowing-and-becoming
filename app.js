@@ -105,20 +105,6 @@ function drawCameraGrid(simulation=false) {
     guide.lineTo(cameraWidth,row*cellHeight);
   }
   guide.stroke();
-  if(simulation) {
-    guide.textAlign='center';
-    guide.font='9px sans-serif';
-    names.forEach((name,zone)=>{
-      guide.fillStyle=colors[zone];
-      guide.fillText(name,(zone+.5)*cellWidth,8,cellWidth-6);
-    });
-    guide.textAlign='left';
-    guide.font='8px sans-serif';
-    themeTracks.forEach((voice,row)=>{
-      guide.fillStyle='#f1e5ef';
-      guide.fillText(voice.shortLabel,4,row*cellHeight+17,cellWidth-8);
-    });
-  }
   return guide;
 }
 

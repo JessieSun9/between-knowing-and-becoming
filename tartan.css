@@ -4,11 +4,16 @@
 #experience.section {
   padding-block: clamp(2rem, 4vw, 4rem);
 }
-#experience .section-heading {
-  margin-bottom: 1.5rem;
+#experience .section-heading,
+#experience .workspace,
+#experience > .disclaimer {
+  width: min(100%, 69rem);
+  width: min(100%, 69rem, calc(20rem + 68svh));
+  margin-inline: auto;
 }
+#experience .section-heading { margin-bottom: 1.5rem; }
 #experience .workspace {
-  grid-template-columns: minmax(0, 1fr) minmax(14rem, .27fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
 }
 #experience .camera-panel {
@@ -16,17 +21,28 @@
   grid-template-columns: minmax(0, 1fr) clamp(14rem, 24vw, 19rem);
   grid-template-areas:
     "status pitch-label"
+    "columns pitch-label"
     "feed pitch-rows"
     "footer footer";
   align-content: start;
   min-width: 0;
+  border-right: 0;
 }
 #experience .panel-top { grid-area: status; }
 #experience .camera-stage { grid-area: feed; align-self: start; }
 #experience .camera-footer { grid-area: footer; }
-#experience .controls { padding: clamp(1rem, 1.5vw, 1.4rem); gap: .65rem; }
+#experience .controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1.15fr) minmax(0, .8fr);
+  align-items: start;
+  gap: clamp(.85rem, 2vw, 1.65rem);
+  padding: clamp(1rem, 2vw, 1.65rem);
+  border-top: 1px solid var(--line);
+}
 #experience .control-header h3 { font-size: clamp(1.45rem, 1.65vw, 1.75rem); line-height: 1.15; }
-#experience .controls .button { padding-inline: .7rem; }
+#experience .control-group { display: grid; gap: .5rem; min-width: 0; }
+#experience .control-group label { margin-top: .2rem; }
+#experience .controls .button { padding-inline: .65rem; }
 
 .tartan-hint { display: contents; }
 #instrumentRowsLabel {
@@ -57,10 +73,10 @@
 }
 .tartan-hint li {
   display: grid;
-  grid-template-columns: 1.4rem minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
-    "number title note"
-    "number instrument note";
+    "title note"
+    "instrument note";
   align-content: center;
   align-items: center;
   column-gap: .45rem;
@@ -70,7 +86,6 @@
   letter-spacing: 0;
 }
 .tartan-hint li:last-child { border-bottom: 0; }
-.pitch-row-number { grid-area: number; color: #b5a0bb; font-size: .72rem; }
 .pitch-row-title { grid-area: title; color: #f0e5ef; font: 500 .82rem/1.2 'Manrope', sans-serif; }
 .pitch-row-instrument { grid-area: instrument; color: #c8b5c9; font-size: .72rem; }
 .pitch-row-note { grid-area: note; color: #f1c8e3; font-size: .86rem; }
@@ -79,10 +94,43 @@
   box-shadow: inset 2px 0 #e9b7e5;
 }
 .tartan-hint li[aria-current="true"] .pitch-row-note { color: #fff0cc; }
-#experience .zone-legend small { color: #cbbacc; }
+#experience .zone-legend {
+  grid-area: columns;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+#experience .zone-legend li {
+  min-width: 0;
+  padding: .48rem .2rem .55rem;
+  text-align: center;
+  border-right: 1px solid var(--line);
+  border-bottom: 2px solid color-mix(in srgb, var(--zone-accent, #c8a8c6) 38%, transparent);
+}
+#experience .zone-legend li:last-child { border-right: 0; }
+#experience .zone-legend li[aria-current="true"] {
+  background: #39263d;
+  border-bottom-color: var(--zone-accent, #e9b7e5);
+}
+.zone-name, .zone-short {
+  color: #f0e5ef;
+  letter-spacing: .01em;
+  font: 500 .76rem/1.2 'Manrope', sans-serif;
+}
+.zone-short { display: none; }
+#experience .zone-legend small {
+  margin-top: .18rem;
+  color: #cbbacc;
+  font: .67rem/1.25 'IBM Plex Mono', monospace;
+  letter-spacing: 0;
+}
 
-@media (max-width: 1120px) {
-  #experience .workspace { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 890px) {
+  #experience .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 650px) {
   #experience .camera-panel { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); }
@@ -104,8 +152,17 @@
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-  .tartan-hint li { padding: .22rem .35rem; column-gap: .3rem; grid-template-columns: .9rem minmax(0, 1fr) auto; }
-  .pitch-row-number { font-size: .63rem; }
+  .tartan-hint li { padding: .22rem .35rem; column-gap: .3rem; }
+  #experience .zone-legend li { padding: .3rem .08rem; position: relative; }
+  .zone-name, #experience .zone-legend small {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .zone-short { display: block; font-size: .62rem; }
   .pitch-row-title { font-size: .73rem; }
   .pitch-row-instrument { font-size: .65rem; }
   .pitch-row-note { font-size: .72rem; }
