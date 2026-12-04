@@ -1,0 +1,112 @@
+[
+  {
+    "file": "sound-00.mp3",
+    "source": "*Scottish instruments/Exterior/Orchestral.wav",
+    "group": "Exterior"
+  },
+  {
+    "file": "sound-01.mp3",
+    "source": "*Scottish instruments/Pipe/876915__philip_goddard__transformed-cathedral-bells-with-pipe-bell-sinfonia-6.flac",
+    "group": "Pipe"
+  },
+  {
+    "file": "sound-02.mp3",
+    "source": "*Scottish instruments/Pipe/Vibraphone.wav",
+    "group": "Pipe"
+  },
+  {
+    "file": "sound-03.mp3",
+    "source": "*Scottish instruments/Pipe/handpan.wav",
+    "group": "Pipe"
+  },
+  {
+    "file": "sound-04.mp3",
+    "source": "*Scottish instruments/Reading Room / Harp.wav",
+    "group": "Reading Room "
+  },
+  {
+    "file": "sound-05.mp3",
+    "source": "*Scottish instruments/Staircase/Accordion.wav",
+    "group": "Staircase"
+  },
+  {
+    "file": "sound-06.mp3",
+    "source": "*Scottish instruments/Storage room/violin.wav",
+    "group": "Storage room"
+  },
+  {
+    "file": "sound-07.mp3",
+    "source": "Exterior/325035__kilo-one-nine__toy_glock-19.wav",
+    "group": "Exterior"
+  },
+  {
+    "file": "sound-08.mp3",
+    "source": "Exterior/812021__the_sample_workshop__3a-tonal-awe-wonder-tmc.mp3",
+    "group": "Exterior"
+  },
+  {
+    "file": "sound-09.mp3",
+    "source": "Exterior/Heavy door opening and closing.m4a",
+    "group": "Exterior"
+  },
+  {
+    "file": "sound-10.mp3",
+    "source": "Pipeline/233061__lukeupf__tap.wav",
+    "group": "Pipeline"
+  },
+  {
+    "file": "sound-11.mp3",
+    "source": "Pipeline/68330__sandome__w_c_oo_10.wav",
+    "group": "Pipeline"
+  },
+  {
+    "file": "sound-12.mp3",
+    "source": "Pipeline/water brook.wav",
+    "group": "Pipeline"
+  },
+  {
+    "file": "sound-13.mp3",
+    "source": "Reading Room/Tapping and handling paper.wav",
+    "group": "Reading Room"
+  },
+  {
+    "file": "sound-14.mp3",
+    "source": "Reading Room/pencil writing.wav",
+    "group": "Reading Room"
+  },
+  {
+    "file": "sound-15.mp3",
+    "source": "Reading Room/quiet library room tone.flac",
+    "group": "Reading Room"
+  },
+  {
+    "file": "sound-16.mp3",
+    "source": "Reading Room/sitting down.wav",
+    "group": "Reading Room"
+  },
+  {
+    "file": "sound-17.mp3",
+    "source": "Staircase/620334__marb7e__footsteps_leather_wood_walk04.wav",
+    "group": "Staircase"
+  },
+  {
+    "file": "sound-18.mp3",
+    "source": "Staircase/824433__siliconesound__feethmn-walking-down-footsteps-stone-staircase-sneaker-old-building-vienna.wav",
+    "group": "Staircase"
+  },
+  {
+    "file": "sound-19.mp3",
+    "source": "Storage room/185757__marcgp13__trolley.wav",
+    "group": "Storage room"
+  },
+  {
+    "file": "sound-20.mp3",
+    "source": "Storage room/553018__joao_janz__large_thin_soft_02_turn_13.wav",
+    "group": "Storage room"
+  },
+  {
+    "file": "sound-21.mp3",
+    "source": "Storage room/Pushing plastic trolley.wav",
+    "group": "Storage room"
+  }
+]

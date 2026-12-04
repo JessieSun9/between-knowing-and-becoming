@@ -1,0 +1,32 @@
+[
+  {
+    "name": "NLS [Exterior].las",
+    "total": 47127309,
+    "sampled": 210035,
+    "file": "cloud-0.bin"
+  },
+  {
+    "name": "NLS [Voids].las",
+    "total": 74059524,
+    "sampled": 210274,
+    "file": "cloud-1.bin"
+  },
+  {
+    "name": "Reading Room.las",
+    "total": 130478961,
+    "sampled": 210129,
+    "file": "cloud-2.bin"
+  },
+  {
+    "name": "Stacks Aligned.las",
+    "total": 129318658,
+    "sampled": 210159,
+    "file": "cloud-3.bin"
+  },
+  {
+    "name": "Staircase.las",
+    "total": 5932986,
+    "sampled": 210371,
+    "file": "cloud-4.bin"
+  }
+]

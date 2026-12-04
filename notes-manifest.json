@@ -1,0 +1,20 @@
+{
+  "harp": [
+    {
+      "file": "note-harp-313.wav",
+      "hz": 313
+    }
+  ],
+  "violin": [
+    {
+      "file": "note-violin-699.wav",
+      "hz": 699
+    }
+  ],
+  "pipe": [
+    {
+      "file": "note-pipe-612.wav",
+      "hz": 612
+    }
+  ]
+}

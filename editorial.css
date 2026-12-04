@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&family=Marcellus&display=swap');
+:root{--editorial-text:#f4edf7;--editorial-muted:#d1c5d4;--editorial-accent:#e9c6f8}
+body{font-family:'Manrope','DM Sans',sans-serif;color:var(--editorial-text);-webkit-font-smoothing:antialiased}
+header{height:82px;letter-spacing:.12em;background:linear-gradient(180deg,rgba(8,5,13,.75),transparent)}
+.brand{font-size:11px;letter-spacing:.22em;font-weight:600}.brand .mark{font-size:20px;color:#e3c8f3}
+nav{font-family:'Manrope',sans-serif;gap:34px;color:#d7cfdc;font-size:12px;letter-spacing:.035em}
+nav a{position:relative;padding:8px 0}nav a:hover,nav a[aria-current=page]{color:#fff}nav a[aria-current=page]:after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:#d5a3ed}
+.project{font-size:10px;letter-spacing:.18em;color:#bbb0c1}
+.hero-copy{width:min(640px,50%);padding-bottom:4vh}.hero-copy .eyebrow{font-size:10px;letter-spacing:.26em;color:#e2c0ee}
+h1,h2,.camera-placeholder h3,.controls h3,.score-head h3{font-family:'Marcellus',Georgia,serif;font-weight:400;letter-spacing:-.045em}
+.hero h1{font-size:clamp(62px,6.5vw,106px);line-height:1.03;margin:28px 0 26px;letter-spacing:-.055em;text-wrap:balance}
+.hero h1 em,.section h2 em,.control-header h3 em{font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:#e6baf3}
+.hero-copy p{max-width:410px;font-size:15px;line-height:1.9;letter-spacing:.025em;color:#ddd0df;text-wrap:pretty}
+.actions{margin-top:34px;gap:18px}.hero-copy .actions .button{font-size:11px;letter-spacing:.08em;text-transform:uppercase}.hero-copy .button.primary{background:#e7cff0;color:#17101c;border-color:#e7cff0}.hero-copy .button.ghost{color:#d9c8dc}
+.eyebrow{letter-spacing:.23em;color:#d6b6e8}.section-heading h2,.story h2{font-size:clamp(48px,5vw,72px);line-height:1.08}.section-heading>p,.story-copy>p{font-size:15px;line-height:1.85;color:#c3bcc5}
+.home-controls .button,.cloud-controls .button{font-family:'Manrope',sans-serif;font-size:11px;letter-spacing:.045em;font-weight:500;border-color:#8c6a98;background:#110a1ce8}.home-controls .status,.cloud-controls span{font-size:12px;line-height:1.5;color:#e0d0e2}
+.cloud-controls{gap:14px;padding:17px 20px;border-color:#76577c88}.cloud-controls label{font-size:10px;letter-spacing:.16em;color:#e6cbed}
+.visual-note{font-size:10px;letter-spacing:.18em;color:#e3d0e7}.visual-note small{font-size:11px;color:#b9a7bd;letter-spacing:.02em}
+.score-head h3{font-size:34px}.disclaimer{color:#aaa3ad;font-size:13px;line-height:1.8}.story-copy .sources{font-size:12px;line-height:1.75;color:#a9a0ac}.story-copy a{color:#d9c5e0}
+@media(max-width:800px){header{height:68px;padding:0 5%;gap:12px}.brand{font-size:9px;letter-spacing:.11em;white-space:nowrap}.brand .mark{font-size:16px;margin-right:4px}nav{gap:12px;font-size:11px;white-space:nowrap;overflow-x:auto}.hero-copy{width:92%;padding-bottom:0}.hero h1{font-size:clamp(49px,11vw,72px);line-height:1.04;margin:20px 0}.hero-copy p{font-size:14px;line-height:1.65;max-width:300px}.actions{margin-top:22px;gap:8px}.hero-copy .actions .button{font-size:10px;padding:12px}.home-controls .button{font-size:10px;padding:10px}.home-controls .status{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

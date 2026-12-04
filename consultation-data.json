@@ -1,0 +1,151 @@
+{
+  "source": "National Library of Scotland collections consultation, 2019–2023",
+  "doi": "https://doi.org/10.34812/yqqg-d273",
+  "records": 154631,
+  "loans": 155404,
+  "unique_bibliographic_ids": 108243,
+  "unique_barcodes": 115911,
+  "bibliographic_ids_in_multiple_years": 13986,
+  "category_method": "All matching catalogue keyword themes; a consultation can contribute to several themes.",
+  "categories": {
+    "History and heritage": 43578,
+    "Scotland": 24693,
+    "Law, politics and government": 10157,
+    "Art, architecture and visual culture": 9737,
+    "Religion and belief": 6711,
+    "Fiction and stories": 3600,
+    "Travel, geography and place": 3461,
+    "Science, technology and medicine": 3299,
+    "Poetry, ballads and verse": 2186,
+    "Music and song": 1674,
+    "Children and young people": 1574
+  },
+  "annual": {
+    "2019": {
+      "History and heritage": 13676,
+      "Scotland": 6466,
+      "Law, politics and government": 3420,
+      "Art, architecture and visual culture": 2927,
+      "Religion and belief": 2085,
+      "Fiction and stories": 1247,
+      "Travel, geography and place": 1029,
+      "Science, technology and medicine": 1120,
+      "Poetry, ballads and verse": 788,
+      "Music and song": 505,
+      "Children and young people": 533
+    },
+    "2020": {
+      "History and heritage": 5948,
+      "Scotland": 3167,
+      "Law, politics and government": 1388,
+      "Art, architecture and visual culture": 1550,
+      "Religion and belief": 920,
+      "Fiction and stories": 370,
+      "Travel, geography and place": 423,
+      "Science, technology and medicine": 433,
+      "Poetry, ballads and verse": 269,
+      "Music and song": 249,
+      "Children and young people": 149
+    },
+    "2021": {
+      "History and heritage": 4928,
+      "Scotland": 3276,
+      "Law, politics and government": 1018,
+      "Art, architecture and visual culture": 1279,
+      "Religion and belief": 757,
+      "Fiction and stories": 305,
+      "Travel, geography and place": 386,
+      "Science, technology and medicine": 351,
+      "Poetry, ballads and verse": 284,
+      "Music and song": 197,
+      "Children and young people": 160
+    },
+    "2022": {
+      "History and heritage": 9467,
+      "Scotland": 5789,
+      "Law, politics and government": 2087,
+      "Art, architecture and visual culture": 2011,
+      "Religion and belief": 1484,
+      "Fiction and stories": 714,
+      "Travel, geography and place": 766,
+      "Science, technology and medicine": 634,
+      "Poetry, ballads and verse": 462,
+      "Music and song": 404,
+      "Children and young people": 300
+    },
+    "2023": {
+      "History and heritage": 9559,
+      "Scotland": 5995,
+      "Law, politics and government": 2244,
+      "Art, architecture and visual culture": 1970,
+      "Religion and belief": 1465,
+      "Fiction and stories": 964,
+      "Travel, geography and place": 857,
+      "Science, technology and medicine": 761,
+      "Poetry, ballads and verse": 383,
+      "Music and song": 319,
+      "Children and young people": 432
+    }
+  },
+  "annual_coverage": {
+    "2019": {
+      "loans": 48180,
+      "blank": 12842,
+      "unmatched": 12162,
+      "multiple": 8933
+    },
+    "2020": {
+      "loans": 20176,
+      "blank": 5111,
+      "unmatched": 5043,
+      "multiple": 4076
+    },
+    "2021": {
+      "loans": 17267,
+      "blank": 4705,
+      "unmatched": 3889,
+      "multiple": 3609
+    },
+    "2022": {
+      "loans": 34587,
+      "blank": 10189,
+      "unmatched": 7897,
+      "multiple": 6456
+    },
+    "2023": {
+      "loans": 35194,
+      "blank": 9884,
+      "unmatched": 8449,
+      "multiple": 6747
+    }
+  },
+  "patron_groups": {
+    "General reader (S HE)": 61260,
+    "General reader (S)": 46808,
+    "General reader (nS)": 21153,
+    "StaffERS": 203,
+    "Staff": 22986,
+    "Not specified": 1491,
+    "StaffGB": 102,
+    "GenReader": 1338,
+    "StaffSC": 12,
+    "short:ug": 1,
+    "Suspended": 7,
+    "Special": 7,
+    "online": 4,
+    "Z-ilsuk": 6,
+    "StaffLB": 1,
+    "short": 8,
+    "StaffCB": 4,
+    "Z-ilsfor": 1,
+    "reserve": 1,
+    "StaffBPH": 1,
+    "conv": 3,
+    "Non-staff: Volunteer": 7
+  },
+  "reading_rooms": {
+    "Special Collections Reading Room": 17294,
+    "GRR Collection & Return Desk": 138107,
+    "Not specified": 3
+  }
+}
